@@ -10,11 +10,6 @@ public class Cheese extends Topping{
         this.extra = extra;
     }
 
-    @Override
-    public String getName() {
-        return super.getName();
-    }
-
     public boolean isExtra(){
         return extra;
     }
