@@ -10,6 +10,10 @@ public class Meat extends Topping{
         this.extra = extra;
     }
 
+    public void setExtra(boolean extra) {
+        this.extra = extra;
+    }
+
     public boolean isExtra(){
         return extra;
     }
