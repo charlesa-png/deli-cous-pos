@@ -2,7 +2,7 @@ package com.pluralsight.menu;
 
     public class BLT extends Sandwich {
         public BLT() {
-            super("White", "8\"", true);
+            super("8\"", "White", true);
             addTopping(new Meat("Bacon", false));
             addTopping(new Cheese("Cheddar", false));
             addTopping(new RegularTopping("Lettuce"));

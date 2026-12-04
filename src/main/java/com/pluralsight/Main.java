@@ -1,5 +1,10 @@
 package com.pluralsight;
 
-public class Main {
+import com.pluralsight.ui.PosScreen;
 
+public class Main {
+    public static void main(String[] args) {
+        PosScreen deliPos = new PosScreen();
+        deliPos.start();
+    }
 }

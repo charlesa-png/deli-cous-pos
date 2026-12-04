@@ -1,40 +1,35 @@
 # Deli-cous POS
 
-A deli console application that simulates a POS station.
+A console-based Point of Sale (POS) application built for Ama's Deli-cous Deli.
 
 ## Description of the Project
 
-This object-oriented console application created a console based POS system that is composed of many different classes.
+This object-oriented console application simulates a POS system for a Deli or sandwich shop. 
+It is composed of many different classes that rely on one another to make the POS functional.
+The customer is able to make their own sandwich, order a premade or signature sandwich and customize the toppings. 
+The program also accurately calculates price and saves the receipt to the dedicated receipt folder.
 
 ## Class Diagram
 
-<!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
-     images folder and keep the line below. If your project has no class diagram, delete this whole section,
-     heading included. -->
-
-![Class Diagram](images/class-diagram.png)
+![Class Diagram](images/deli-cous.drawio.png)
 
 ## Features
 
-<!-- One bullet per thing the app can do, in the order of your menu. Mark bonuses.
-     For an API (Capstone 3), one line per endpoint instead: method, path, what it does.
-     Be honest: list what works. If something is half done, say so under Future Work instead.
-     Example:
-     - Shows every product in the store
-     - Searches products by name (bonus) -->
-
-- 
-- 
-- 
+- **Order Management:** Start a new order, add multiple items (`Sandwich`, `Drink`, `Chips`), review the current cart, add more items during checkout, or cancel an order completely.
+- **Custom Sandwich Builder:**
+    * Choose a sandwich size (`4"`, `8"`, `12"`), bread type (`White`, `Wheat`, `Rye`, `Wrap`), and whether to toast or not.
+    * Add premium toppings (**Meats** and **Cheeses** with extra-portion pricing based on sandwich size) and included **Regular Toppings** and **Sauces**.
+- **Drinks & Chips:** Choose a drink size (`Small`, `Medium`, `Large`) and flavor, as well as chip varieties with the correct pricing.
+- **Automated Receipt Generation:** Confirmed orders write a formatted receipt to `receipts/yyyyMMdd-HHmmss.txt`.
 
 ## User Stories
 
-<!-- The stories you worked from, one per bullet, in the format you learned in Workbook 3b:
-     As a [type of user], I want [some goal] so that [some reason].
-     Same text as the cards on your GitHub project board. -->
+- As a cashier, I want a Home Screen to start a new order or exit the application.
+- As a customer, I want to build a custom sandwich with bread, size, toppings, and toasting so I can add it to my order.
+- As a customer, I want to be able to add drinks and chips to my order.
+- As a cashier, I want to review the order summary and total cost at checkout while preventing empty orders.
+- As a store owner, I want confirmed orders to be saved as timestamped receipt files so we have a record of every sale.
 
-- As a ..., I want ..., so that ...
-- As a ..., I want ..., so that ...
 
 ## Setup
 
@@ -48,77 +43,86 @@ This object-oriented console application created a console based POS system that
 1. Clone this repository, or download it as a zip and unzip it.
 2. In IntelliJ: File > Open, pick the project folder (the one that holds `pom.xml`), press Open.
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
-4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
-5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
+4. Open `src/main/java/com/pluralsight/Main.java`. <!-- replace YourMainClassName with the class that has main -->
+5. Right-click inside the file and choose Run 'Main.main()'.
 
 ### Data and configuration
 
-<!-- OPTIONAL. Anything the program needs that is not code: data files and where they must sit, files the
-     program creates, a database script to run first, a settings file to edit (connection, port).
-     If there is nothing, delete this subsection, heading included.
-     Example:
-     - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
-     - `logs.txt` is created by the program at the project root on the first run. -->
-
-- 
+- - `receipts/` : where `.txt` receipt files (`yyyyMMdd-HHmmss.txt`) are stored.
 
 ## Technologies Used
 
 - Java 17
 - IntelliJ IDEA
-<!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
 
 ## Demo
 
-<!-- Pictures of the app running: the console for a console app, Insomnia or Swagger for an API.
-     Screenshots are enough; a GIF is a bonus.
-     1. Create a folder named `images` at the project root, next to `pom.xml`.
-     2. Take screenshots of the app in the IntelliJ console (the menu, one feature, one error message):
-          Windows: Win + Shift + S, drag a rectangle, then paste into Paint and save as PNG, or open the
-                   notification and save. Save into the `images` folder.
-          Mac:     Shift + Cmd + 4, drag a rectangle. The file lands on the Desktop; move it into `images`.
-     3. Name the files by what they show: `images/menu.png`, `images/search.png`.
-     4. Reference each one below with a relative path. No spaces in file names.
-     5. Commit the images with the rest of your work (Git > Commit shows them as unversioned files: tick them).
-     Optional GIF: LICEcap (free, Windows and Mac, <https://www.cockos.com/licecap/>) records a region of the
-     screen straight to a .gif. Keep it under 10 seconds and under 10 MB, save it into `images`. -->
-
 ![Main menu](images/menu.png)
 
-![One feature in action](images/feature.png)
+![One feature in action](images/feat.gif)
 
 ## A piece of code I am proud of
 
-<!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
-     or three sentences: what it does and why you chose to write it that way. This is what you show on
-     demo day and what you talk about in an interview. -->
-
 ```java
+private void addMeats(Sandwich sandwich) {
+  ...
+            String input = scanner.nextLine().trim();
+            String meatName = switch (input) {
+                case "1" -> "Steak";
+                case "2" -> "Ham";
+                case "3" -> "Salami";
+                case "4" -> "Roast Beef";
+                case "5" -> "Chicken";
+                case "6" -> "Bacon";
+                case "0" -> null;
+                default -> {
+                    System.out.println("Invalid entry, please try again.\n");
+                    yield "";
+                }
+            };
 
+            if (meatName == null) {
+                return;
+            }
+            if (meatName.isEmpty()) {
+                continue;
+            }
+
+            String extraPrice = switch (sandwich.getSize()) {
+                case "4\"" -> "$0.50";
+                case "8\"" -> "$1.00";
+                default -> "$1.50";
+            };
+            boolean extra = false;
+            while (true) {
+                System.out.println("Would you like to add extra for " + extraPrice + "? Enter [Y] Yes or [N] No\n");
+                System.out.println("Your choice:");
+
+                String choice = scanner.nextLine().trim().toUpperCase();
+                if (choice.equals("Y") || choice.equals("YES")) {
+                    extra = true;
+                    break;
+                  ...
+        }
 ```
+I'm so proud of my add meat method because it used to be a huge block of code that had about 6 repeating huge blocks, 
+and I struggled with condensing it until I got something that worked.
+
 
 ## Future Work
 
-<!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
-
-- 
-- 
+- I think I'd like to add more drink options like different soda's, and juices, as well as flavored lemonades and iced tea's.
 
 ## Resources
 
-<!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
-
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
-- 
+- W3 Schools
 
 ## Author
 
-<!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
-
-- **Your Name**
+- **Amanda Charles**
 
 ## Thanks
 
-<!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
-
-- Thank you to ... for ...
+- Thank you to Raymond for answering my questions
+- Everyone for their time and attention

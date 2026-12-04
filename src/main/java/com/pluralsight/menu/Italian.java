@@ -2,7 +2,7 @@ package com.pluralsight.menu;
 
 public class Italian extends Sandwich {
     public Italian() {
-        super("White", "8\"", false);
+        super("8\"", "White", false);
         addTopping(new Meat("Ham", false));
         addTopping(new Meat("Salami", false));
         addTopping(new Cheese("Provolone", false));

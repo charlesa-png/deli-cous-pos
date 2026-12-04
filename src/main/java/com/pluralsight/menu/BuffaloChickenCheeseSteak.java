@@ -2,7 +2,7 @@ package com.pluralsight.menu;
 
 public class BuffaloChickenCheeseSteak extends Sandwich {
     public BuffaloChickenCheeseSteak() {
-        super("White", "8\"", true);
+        super("8\"", "White", true);
         addTopping(new Meat("Chicken", false));
         addTopping(new Cheese("Provolone", false));
         addTopping(new RegularTopping("Peppers"));
