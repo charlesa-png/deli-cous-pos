@@ -2,12 +2,11 @@ package com.pluralsight.menu;
 
 import java.math.BigDecimal;
 
-public class Drink extends MenuItem{
+public class Drink implements MenuItem {
     private String size;
     private String flavor;
 
-    public Drink(String name, String size, String flavor) {
-        super(name);
+    public Drink(String size, String flavor) {
         this.size = size;
         this.flavor = flavor;
     }

@@ -4,14 +4,13 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sandwich extends MenuItem{
+public class Sandwich implements MenuItem {
    private String breadType;
    private String size;
    private boolean toasted;
    private List<Topping> toppings;
 
-    public Sandwich(String name, String breadType, String size, boolean toasted) {
-        super(name);
+    public Sandwich(String size, String breadType,  boolean toasted) {
         this.breadType = breadType;
         this.size = size;
         this.toasted = toasted;
@@ -72,9 +71,21 @@ public class Sandwich extends MenuItem{
     @Override
     public String toString() {
         String allToppings = "";
-        for (Topping topping : toppings) {
-            allToppings += topping.getName() + ", ";
+        if (!toppings.isEmpty()) {
+
+            for (Topping topping : toppings) {
+                allToppings += topping.getName() + ", ";
+            }
+        }else{
+            allToppings = "No toppings,";
         }
-        return size + " " + breadType + ", " + allToppings.trim() + " Toasted: " + toasted;
+
+        String toToastOrNotToToast;
+        if (toasted){
+            toToastOrNotToToast = "Toasted";
+        } else{
+            toToastOrNotToToast = "Not toasted";
+        }
+        return size + " " + breadType + ", " + allToppings.trim() + " " + toToastOrNotToToast;
     }
 }

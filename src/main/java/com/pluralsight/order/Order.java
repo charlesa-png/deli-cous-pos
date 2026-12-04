@@ -9,27 +9,15 @@ import java.util.List;
 
 public class Order {
     private List<MenuItem> items;
-    private LocalDateTime orderDateTime;
+
 
     public Order() {
         this.items = new ArrayList<>();
-        this.orderDateTime = LocalDateTime.now();
+
     }
 
     public List<MenuItem> getItems() {
         return items;
-    }
-
-//    public void setItems(List<MenuItem> items) {
-//        this.items = items;
-//    }
-
-    public LocalDateTime getOrderDateTime() {
-        return orderDateTime;
-    }
-
-    public void setOrderDateTime(LocalDateTime orderDateTime) {
-        this.orderDateTime = orderDateTime;
     }
 
     public void addItem (MenuItem item){
@@ -55,8 +43,9 @@ public class Order {
     public String toString() {
         String allItems= "";
         for (MenuItem item : items) {
-           allItems += item.toString();
+           allItems += item.toString() + "\n";
         }
+//        allItems += "Total: $" + getTotal();
         return allItems;
     }
 }

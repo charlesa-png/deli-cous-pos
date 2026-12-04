@@ -2,11 +2,10 @@ package com.pluralsight.menu;
 
 import java.math.BigDecimal;
 
-public class Chips extends MenuItem{
+public class Chips implements MenuItem {
     private String type;
 
-    public Chips(String name, String type) {
-        super(name);
+    public Chips(String type) {
         this.type = type;
     }
 
