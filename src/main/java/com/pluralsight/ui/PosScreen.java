@@ -15,6 +15,19 @@ public class PosScreen {
     }
 
     public void start() {
+        System.out.println("""
+        +==================================================+
+        |     *  WELCOME TO AMA'S DELI-COUS DELI  *        |
+        |         Fresh Bread • Stacked Toppings           |
+        |--------------------------------------------------|
+        |              _____________________               |
+        |             (_____________________)              |
+        |              ~~~~~~~~~~~~~~~~~~~~~               |
+        |             [=====================]              |
+        |              =====================               |
+        |             (_____________________)              |
+        +==================================================+
+        """);
         showHomeScreen();
     }
 
@@ -45,13 +58,15 @@ public class PosScreen {
     public void showOrderScreen() {
         boolean ordering = true;
         while (ordering) {
-            System.out.println("[1] Add Sandwich\n [2] Add Drink [3] Add Chips [4] Checkout [0] Cancel Order\n");
-            System.out.println("\n Your choice:\n");
+            System.out.println("[1] Add Sandwich\n\t[2] Add Drink\n\t[3] Add Chips\n\t[4] Checkout\n\t[0] Cancel Order\n");
+            System.out.println("Your choice:\n");
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> {
                     Sandwich sandwich = buildSandwich();
-                    order.addItem(sandwich);
+                    if (sandwich !=null) {
+                            order.addItem(sandwich);
+                    }
                 }
                 case "2" -> {
                     Drink drink = addDrink();
@@ -78,7 +93,31 @@ public class PosScreen {
         }
     }
 
-    public Sandwich buildSandwich() {
+    public Sandwich buildSandwich(){
+        while (true) {
+            System.out.println("\n--- Add Sandwich ---");
+            System.out.println("[1] Build Your Own Custom Sandwich");
+            System.out.println("[2] Choose a Signature Sandwich");
+            System.out.println("[0] Cancel");
+            System.out.print("Your choice: ");
+
+            String choice = scanner.nextLine().trim();
+            switch (choice) {
+                case "1" -> {
+                    return buildCustomSandwich(); // rename your existing custom sandwich method to buildCustomSandwich()
+                }
+                case "2" -> {
+                    return buildSignatureSandwich();
+                }
+                case "0" -> {
+                    return null;
+                }
+                default -> System.out.println("Invalid entry, please try again.");
+            }
+        }
+    }
+
+    public Sandwich buildCustomSandwich() {
         String bread = selectBread();
         String size = selectSize();
         Sandwich sandwich = (new Sandwich(bread, size, false));
@@ -474,6 +513,87 @@ public class PosScreen {
                     return null;
                 }
                 default -> System.out.println("Invalid entry, please try again.\n");
+            }
+        }
+    }
+
+    // Bonus!! - Signature Sandwiches
+
+    private Sandwich buildSignatureSandwich() {
+        while (true) {
+            System.out.println("\n--- Signature Sandwiches ---");
+            System.out.print("Please choose a signature sandwich: \n");
+            System.out.println("[1] BLT (8\" White, Toasted - Bacon, Cheddar, Lettuce, Tomatoes, Ranch)");
+            System.out.println("[2] Philly Cheese Steak (8\" White, Toasted - Steak, American, Peppers, Mayo)");
+            System.out.println("[3] Buffalo Chicken Cheesesteak (8\" White, Toasted - Chicken, Provolone, Peppers, Onions, Ranch)");
+            System.out.println("[4] Italian (8\" White - Ham, Salami, Provolone, Lettuce, Tomatoes, Onions, Vinaigrette)");
+            System.out.println("[0] Back\n");
+            System.out.println("Your choice: \n");
+
+
+            String choice = scanner.nextLine().trim();
+            Sandwich signature;
+
+            switch (choice) {
+                case "1" -> signature = new BLT();
+                case "2" -> signature = new PhillyCheeseSteak();
+                case "3" -> signature = new BuffaloChickenCheeseSteak();
+                case "4" -> signature = new Italian();
+                case "0" -> {
+                    return null;
+                }
+                default -> {
+                    System.out.println("Invalid entry, please try again.\n");
+                    continue;
+                }
+            }
+
+            customizeSignatureSandwich(signature);
+            return signature;
+        }
+    }
+
+    private void customizeSignatureSandwich(Sandwich sandwich) {
+        System.out.print("\nWould you like to add extra toppings? (Y/N): \n");
+        if (scanner.nextLine().trim().equalsIgnoreCase("Y")) {
+            addMeats(sandwich);
+            addCheeses(sandwich);
+            addRegularToppings(sandwich);
+            addSauces(sandwich);
+        }
+
+        if (!sandwich.getToppings().isEmpty()) {
+            System.out.print("Would you like to remove any toppings? (Y/N): \n");
+            if (scanner.nextLine().trim().equalsIgnoreCase("Y")) {
+                removeToppings(sandwich);
+            }
+        }
+    }
+
+    private void removeToppings(Sandwich sandwich) {
+        while (!sandwich.getToppings().isEmpty()) {
+            System.out.println("\nCurrent Toppings:");
+            for (int i = 0; i < sandwich.getToppings().size(); i++) {
+                System.out.println("[" + (i + 1) + "] " + sandwich.getToppings().get(i).getName());
+            }
+            System.out.println("[0] Done removing\n");
+            System.out.print("Select topping number to remove: \n");
+
+            String input = scanner.nextLine().trim();
+            if (input.equals("0")) {
+                break;
+            }
+
+            try {
+                int index = Integer.parseInt(input) - 1;
+                if (index >= 0 && index < sandwich.getToppings().size()) {
+                    Topping removed = sandwich.getToppings().remove(index);
+                    System.out.println("Removed: " + removed.getName());
+                } else {
+                    System.out.println("Invalid entry, please try again.\n");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid entry, please enter a number.\n");
             }
         }
     }
