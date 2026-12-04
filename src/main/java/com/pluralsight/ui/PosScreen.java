@@ -58,7 +58,7 @@ public class PosScreen {
     public void showOrderScreen() {
         boolean ordering = true;
         while (ordering) {
-            System.out.println("[1] Add Sandwich\n\t[2] Add Drink\n\t[3] Add Chips\n\t[4] Checkout\n\t[0] Cancel Order\n");
+            System.out.println("\t[1] Add Sandwich\n\t[2] Add Drink\n\t[3] Add Chips\n\t[4] Checkout\n\t[0] Cancel Order\n");
             System.out.println("Your choice:\n");
             String choice = scanner.nextLine().trim();
             switch (choice) {
@@ -81,8 +81,9 @@ public class PosScreen {
                     }
                 }
                 case "4" -> {
-                    checkout();
-                    ordering = false;
+                    if (checkout()) {
+                        ordering = false;
+                    }
                 }
                 case "0" -> {
                     System.out.println("Order cancelled.\n");
@@ -98,13 +99,13 @@ public class PosScreen {
             System.out.println("\n--- Add Sandwich ---");
             System.out.println("[1] Build Your Own Custom Sandwich");
             System.out.println("[2] Choose a Signature Sandwich");
-            System.out.println("[0] Cancel");
-            System.out.print("Your choice: ");
+            System.out.println("[0] Cancel\n");
+            System.out.print("Your choice: \n");
 
             String choice = scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> {
-                    return buildCustomSandwich(); // rename your existing custom sandwich method to buildCustomSandwich()
+                    return buildCustomSandwich();
                 }
                 case "2" -> {
                     return buildSignatureSandwich();
@@ -120,7 +121,7 @@ public class PosScreen {
     public Sandwich buildCustomSandwich() {
         String bread = selectBread();
         String size = selectSize();
-        Sandwich sandwich = (new Sandwich(bread, size, false));
+        Sandwich sandwich = (new Sandwich(size, bread, false));
         addMeats(sandwich);
         addCheeses(sandwich);
         addRegularToppings(sandwich);
@@ -161,10 +162,10 @@ public class PosScreen {
         }
     }
 
-    public void checkout() {
+    public boolean checkout() {
         if (order == null || !order.isValidOrder()) {
             System.out.println("Your order is empty. Please add at least one item before checking out.\n");
-            return;
+            return false;
         }
 
         System.out.println("\n=== Order Checkout ===");
@@ -172,7 +173,7 @@ public class PosScreen {
         System.out.println("Total: $" + order.getTotal());
 
         while (true) {
-            System.out.println("\n[1] Confirm Order\n[0] Cancel Order\n");
+            System.out.println("\n[1] Confirm Order\n[2] Add More Items\n[0] Cancel Order\n");
             System.out.println("Your choice:\n");
             String choice = scanner.nextLine().trim();
 
@@ -182,12 +183,16 @@ public class PosScreen {
                     receiptFileManager.saveReceipt(order);
                     System.out.println("Order confirmed! Receipt saved.\n");
                     order = null;
-                    return;
+                    return true;
+                }
+                case "2" -> {
+                    System.out.println("Returning to order menu...\n");
+                    return false;
                 }
                 case "0" -> {
                     System.out.println("Order cancelled.\n");
                     order = null;
-                    return;
+                    return true;
                 }
                 default -> System.out.println("Invalid entry, please try again.\n");
             }
